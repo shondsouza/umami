@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { getChartBucketIndex, renderNumberLabels } from './charts';
+import { getChartBucketIndex, renderDateLabels, renderNumberLabels } from './charts';
 
 // test for renderNumberLabels
 
@@ -44,5 +44,26 @@ describe('getChartBucketIndex', () => {
     const data = [{ x: '2026-08' }, { x: '2026-09' }];
 
     expect(getChartBucketIndex(data, new Date('2026-08-27T07:00:00.000Z'))).toBe(0);
+  });
+});
+
+describe('renderDateLabels', () => {
+  const tick = (date: Date) => [{ value: date.getTime() }];
+
+  test('labels a week tick with the date the week starts on', () => {
+    const value = new Date(2026, 9, 4);
+
+    expect(renderDateLabels('week', 'en-US')(String(value.getTime()), 0, tick(value))).toBe(
+      'Oct 4',
+    );
+  });
+
+  test('labels week ticks the same way as day ticks', () => {
+    const value = new Date(2026, 9, 4);
+    const label = String(value.getTime());
+
+    expect(renderDateLabels('week', 'en-US')(label, 0, tick(value))).toBe(
+      renderDateLabels('day', 'en-US')(label, 0, tick(value)),
+    );
   });
 });

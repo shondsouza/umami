@@ -14,6 +14,7 @@ export function renderDateLabels(unit: string, locale: string) {
       case 'hour':
         return formatDate(d, 'p', locale);
       case 'day':
+      case 'week':
         return formatDate(d, 'PP', locale).replace(/\W*20\d{2}\W*/, ''); // Remove year
       case 'month':
         return formatDate(d, 'MMM', locale);
